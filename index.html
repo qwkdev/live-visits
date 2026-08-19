@@ -113,15 +113,13 @@
 	<div id="sessions"></div>
 
 	<script>
-		// let KEY;
-		// if (localStorage.getItem('apikey')) {
-		// 	KEY = localStorage.getItem('apikey');
-		// } else {
-		// 	KEY = prompt('Enter api key:');
-		// 	localStorage.setItem('apikey', KEY);
-		// }
-
-		const KEY = ';;qwk32';
+		let KEY;
+		if (localStorage.getItem('apikey')) {
+			KEY = localStorage.getItem('apikey');
+		} else {
+			KEY = prompt('Enter api key:');
+			localStorage.setItem('apikey', KEY);
+		}
 
 		function insertChild(parent, child, n) {
 			if (parent.children) parent.insertBefore(child, parent.children[n]);
