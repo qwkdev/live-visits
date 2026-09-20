@@ -55,6 +55,11 @@
 			display: flex;
 			flex-direction: column;
 
+			&.init {
+				border-color: var(--bg2);
+				animation: none;
+			}
+
 			h1, p {
 				margin: 0;
 			}
@@ -157,7 +162,7 @@
 
 		let latestId = 0;
 		const sessions = document.getElementById('sessions');
-		function addVisit(v) {
+		function addVisit(v, init=false) {
 			let visit;
 			
 			let findSession = sessions.querySelector(`.session[data-value="${v.session}"]`);
@@ -207,6 +212,10 @@
 				v.model,
 			], 1);
 			insertChild(visit, requestEle, 1);
+
+			visit.classList.add('init');
+			if (!init) visit.classList.remove('init');
+
 			insertChild(sessions, visit, 0);
 		}
 
@@ -271,7 +280,7 @@
 		// 	'model': null,
 		// });
 
-		function update() {
+		function update(init=false) {
 			fetch(`https://qtrack.pythonanywhere.com/events/50?key=${KEY}`)
 				.then(r => r.json())
 				.then(data => {
@@ -279,13 +288,13 @@
 					let visits = data['data'];
 					visits.sort((a, b) => a.id - b.id);
 					visits.forEach(v => {
-						if (v.id > oldLatestId) addVisit(v);
+						if (v.id > oldLatestId) addVisit(v, init);
 					});
 				})
 				.catch(error => console.error('Error fetching total visits:', error));
 		}
 
-		update();
+		update(true);
 		setInterval(update, 5000);
 	</script>
 </body>
