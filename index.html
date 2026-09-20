@@ -10,6 +10,7 @@
 
 			--bg: #161618;
 			--bg2: #2a2a2b;
+			--highlight: #40f;
 
 			--px: 1px;
 			--grid: round(calc(2 * var(--u)), calc(10 * var(--px)));
@@ -36,9 +37,16 @@
 			padding: round(calc(3 * var(--u)), calc(10 * var(--px)));
 			gap: calc(1 * var(--u));
 		}
+		@property --bc {
+			syntax: "<color>";
+			inherits: false;
+			initial-value: #2a2a2b;
+		}
 		.session {
 			background: var(--bg);
-			border: var(--px) solid var(--bg2);
+			border: var(--px) solid var(--bc);
+			animation: fade 2s ease-in-out;
+			
 			padding: calc(1 * var(--u));
 			
 			font-family: monospace;
@@ -99,6 +107,11 @@
 					margin-bottom: 0;
 				}
 			}
+		}
+
+		@keyframes fade {
+			from { --bc: #60f; }
+			to { --bc: #2a2a2b; }
 		}
 
 		@media (min-resolution: 2dppx) { :root { --px: .5px; } }
@@ -194,7 +207,6 @@
 				v.model,
 			], 1);
 			insertChild(visit, requestEle, 1);
-
 			insertChild(sessions, visit, 0);
 		}
 
